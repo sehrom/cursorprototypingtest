@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>투두리스트</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <h1 id="app-title">투두리스트</h1>
+
+      <form id="todo-form" autocomplete="off" aria-label="할 일 추가">
+        <input
+          id="todo-input"
+          name="title"
+          type="text"
+          placeholder="할 일을 입력하고 Enter"
+          aria-label="새 할 일"
+          required
+        />
+        <button type="submit" aria-label="추가">추가</button>
+      </form>
+
+      <section class="toolbar" aria-label="필터 및 액션">
+        <div class="filters" role="tablist" aria-label="필터">
+          <button role="tab" data-filter="all" aria-selected="true">전체</button>
+          <button role="tab" data-filter="active">진행중</button>
+          <button role="tab" data-filter="completed">완료</button>
+        </div>
+        <div class="actions">
+          <span id="counter" aria-live="polite">0개 남음</span>
+          <button id="clear-completed" type="button">완료 삭제</button>
+        </div>
+      </section>
+
+      <ul id="todo-list" aria-label="할 일 목록"></ul>
+      <section id="ai-panel" aria-live="polite" class="ai-panel" aria-label="AI 피드백" hidden>
+        <h2 class="sr-only">AI 피드백</h2>
+        <ul id="ai-suggestions"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+

@@ -1,0 +1,182 @@
+:root {
+  /* Toss-like tokens */
+  --gray-900: #0e1116;
+  --gray-800: #111827;
+  --gray-700: #1f2937;
+  --gray-600: #374151;
+  --gray-500: #4b5563;
+  --gray-400: #9ca3af;
+  --gray-300: #d1d5db;
+  --gray-200: #e5e7eb;
+  --gray-100: #f3f4f6;
+  --white: #ffffff;
+
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --text: #0b0f14;
+  --muted: #4e5968;
+  --brand: #3182f6; /* Toss blue */
+  --brand-hover: #1b64da;
+  --success: #2ecc71;
+  --danger: #ff4d4f;
+  --border: #e5e7eb;
+  --focus: 2px solid #3182f666;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --shadow-1: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* Remove alternate themes: always light */
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Pretendard, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+}
+
+/* Motion tokens */
+:root {
+  --dur-fast: .12s;
+  --dur-med: .2s;
+  --easing: cubic-bezier(.2,.8,.2,1);
+}
+
+.app {
+  width: min(560px, 94vw);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-1);
+}
+
+h1 { margin: 0 0 16px; font-size: 24px; }
+
+#todo-form { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); }
+#todo-form input {
+  padding: 12px 14px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  color: #111827;
+  font-size: 10pt;
+  border-radius: var(--radius-sm);
+}
+#todo-form input::placeholder { color: var(--gray-300); }
+#todo-form input:focus { outline: var(--focus); }
+#todo-form button {
+  padding: 12px 16px;
+  background: var(--brand);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--easing), background var(--dur-med) var(--easing), box-shadow var(--dur-med) var(--easing);
+}
+#todo-form button:hover { background: var(--brand-hover); }
+#todo-form button:active { transform: translateY(1px) scale(0.98); }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin: var(--space-4) 0; gap: var(--space-3); }
+.filters { display: inline-flex; gap: 6px; }
+.filters {
+  background: var(--gray-100);
+  padding: 4px;
+  border: 1px solid var(--gray-200);
+  border-radius: 999px;
+}
+.filters button {
+  appearance: none;
+  background: transparent;
+  color: #111827;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: color var(--dur-med) var(--easing), background var(--dur-med) var(--easing), transform var(--dur-fast) var(--easing);
+}
+.filters button[aria-selected="true"] { background: var(--brand); color: white; }
+.filters button:active { transform: translateY(1px); }
+
+.actions { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
+/* theme toggle removed */
+#clear-completed { background: transparent; color: var(--danger); border: 1px solid var(--border); padding: 8px 10px; border-radius: 10px; cursor: pointer; }
+#clear-completed:hover { background: var(--gray-200); }
+#clear-completed:active { transform: translateY(1px); }
+
+/* Counter text style to match input and AI feedback */
+#counter { color: var(--gray-400); font-size: 10pt; }
+
+#todo-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.todo-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  transition: transform var(--dur-fast) var(--easing), background var(--dur-med) var(--easing), border-color var(--dur-med) var(--easing), box-shadow var(--dur-med) var(--easing);
+  animation: fadeSlideIn var(--dur-med) var(--easing);
+}
+.todo-item:hover { border-color: var(--gray-300); }
+.todo-item:active { transform: scale(0.998); }
+.todo-item.completed .title { text-decoration: line-through; color: var(--gray-300); }
+.todo-item .title { font-size: 14px; color: #111827; }
+.todo-item input[type="checkbox"] { width: 18px; height: 18px; appearance: none; border: 1px solid var(--gray-200); border-radius: 6px; background: #ffffff; position: relative; transition: background var(--dur-med) var(--easing), border-color var(--dur-med) var(--easing), transform var(--dur-fast) var(--easing); }
+.todo-item input[type="checkbox"]:focus { outline: var(--focus); }
+.todo-item input[type="checkbox"]:checked { background: var(--brand); border-color: var(--brand); }
+.todo-item input[type="checkbox"]:checked::after { content: ""; position: absolute; inset: 2px 5px; border: 2px solid white; border-top: 0; border-left: 0; transform: rotate(45deg); }
+.todo-item button.delete { background: #ffffff; border: 1px solid var(--border); color: var(--danger); padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+.todo-item button.delete:hover { background: var(--gray-200); }
+.todo-item button.delete:active { transform: translateY(1px); }
+
+.ai-panel {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+.ai-panel ul { margin: 0; padding-left: 18px; color: var(--gray-400); font-size: 10pt; }
+.ai-panel li { margin: 6px 0; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 1px, 1px); border: 0; }
+
+/* no system theme overrides */
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  h1 { font-size: 20px; }
+  #todo-form button { padding: 12px 14px; }
+  .todo-item { grid-template-columns: auto 1fr auto; padding: 12px; }
+  .filters button { padding: 8px 10px; }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+
